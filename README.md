@@ -1,7 +1,7 @@
 # FSSA-UNet — Release Package
 
 Code and pretrained weights accompanying the manuscript
-**“FSSA-UNet: A Frequency–Spatial Synergistic Adapter for Sensor-Robust Medical Image Segmentation”**.
+**“FSSA-UNet: A Frequency–Spatial Synergistic Adapter for Robust Medical Image Segmentation under Imaging-Sensor Noise”**.
 
 FSSA-UNet keeps a **frozen SAM 2 / Hiera-L encoder** (214 M parameters, with lightweight
 adapters injected before every MultiScaleBlock) and replaces the receptive-field block of
