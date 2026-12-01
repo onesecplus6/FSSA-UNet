@@ -1,0 +1,33 @@
+# FSSA-UNet — runtime requirements
+#
+# Verified against Python 3.11 + PyTorch 2.4 (CUDA 12.1) on an RTX 2080.
+# Python >= 3.9 is required (PEP 585/604 syntax in type hints).
+#
+# Install PyTorch separately with the CUDA build matching your driver, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# then:  pip install -r requirements.txt
+
+# ── core (imported by train_fssa.py / predict_fssa.py / fssa_unet.py) ──────────
+torch>=2.4
+torchvision>=0.19
+numpy>=1.24
+Pillow>=9.0
+
+# ── required by the vendored SAM 2 sources ───────────────────────────────────
+# sam2/__init__.py        -> hydra (initialize_config_module)
+# sam2/build_sam.py       -> hydra, omegaconf
+# sam2/utils/misc.py      -> tqdm, PIL   (imported during model construction)
+hydra-core==1.3.2
+omegaconf>=2.3
+tqdm>=4.65
+
+# ── optional ─────────────────────────────────────────────────────────────────
+# wandb>=0.16          # training-curve logging; train_fssa.py degrades gracefully if absent
+#
+# The following are imported ONLY by SAM 2 modules that FSSA-UNet never touches
+# (automatic mask generation). Do not install them unless you need that path:
+# opencv-python>=4.8   # sam2/utils/amg.py
+# pycocotools>=2.0     # sam2/automatic_mask_generator.py
+#
+# `imageio` and `pysodmetrics` from the upstream SAM2-UNet requirements are NOT
+# needed here: no module in this release imports them.
